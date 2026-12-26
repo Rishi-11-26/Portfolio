@@ -28,6 +28,80 @@
     });
   }
 
+  // Click / tap / keyboard toggle for project screenshot color wake-up
+  document.querySelectorAll('.project-visual[data-color-toggle]').forEach((visual) => {
+    const entry = visual.closest('.project-entry');
+    if (!entry) return;
+
+    const toggleColor = () => {
+      const active = entry.classList.toggle('is-color');
+      visual.setAttribute('aria-pressed', String(active));
+    };
+
+    visual.addEventListener('click', toggleColor);
+    visual.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleColor();
+      }
+    });
+  });
+
+  // Hero index floating color preview
+  const heroIndex = document.querySelector('.hero-index');
+  const heroPreview = document.querySelector('#heroPreview');
+  const heroPreviewImg = document.querySelector('#heroPreviewImg');
+  const heroPreviewLabel = document.querySelector('#heroPreviewLabel');
+
+  if (heroIndex && heroPreview && heroPreviewImg && heroPreviewLabel) {
+    const accentMap = {
+      biopredict: 'var(--accent-biopredict)',
+      seatsurge: 'var(--accent-seatsurge)',
+      tsahaya: 'var(--accent-tsahaya)'
+    };
+
+    const showPreview = (link) => {
+      const src = link.dataset.preview;
+      const label = link.dataset.label || '';
+      const project = link.dataset.project || '';
+      if (src && heroPreviewImg.getAttribute('src') !== src) {
+        heroPreviewImg.setAttribute('src', src);
+      }
+      heroPreviewLabel.textContent = label;
+      heroPreview.style.setProperty('--preview-accent', accentMap[project] || 'var(--ink)');
+      heroPreview.classList.add('is-visible');
+    };
+
+    const hidePreview = () => {
+      heroPreview.classList.remove('is-visible');
+    };
+
+    heroIndex.querySelectorAll('.index-link').forEach((link) => {
+      link.addEventListener('mouseenter', () => showPreview(link));
+      link.addEventListener('focus', () => showPreview(link));
+      link.addEventListener('blur', (event) => {
+        if (!heroIndex.contains(event.relatedTarget)) hidePreview();
+      });
+    });
+
+    heroIndex.addEventListener('mouseleave', hidePreview);
+  }
+
+  // Subtle tap/click toggle for availability status dot
+  const availabilityRow = document.querySelector('.availability-row');
+  if (availabilityRow) {
+    const toggleAvailability = () => {
+      availabilityRow.classList.toggle('is-active');
+    };
+    availabilityRow.addEventListener('click', toggleAvailability);
+    availabilityRow.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleAvailability();
+      }
+    });
+  }
+
   const form = document.querySelector('#contactForm');
   const status = document.querySelector('#formStatus');
 

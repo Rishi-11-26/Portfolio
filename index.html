@@ -49,10 +49,14 @@
           </div>
         </div>
         <aside class="hero-index" aria-label="Selected projects">
+          <div class="hero-preview" id="heroPreview" aria-hidden="true">
+            <img id="heroPreviewImg" src="assets/biopredict-color.webp" alt="" width="893" height="768" decoding="async" />
+            <div class="hero-preview-meta"><span class="preview-dot"></span><span id="heroPreviewLabel"></span></div>
+          </div>
           <p class="index-heading"><span>SELECTED WORK</span><span>01—03</span></p>
-          <a href="#biopredict"><span class="index-number">01</span><span>BioPredict AI</span><span class="index-arrow" aria-hidden="true">↘</span></a>
-          <a href="#seatsurge"><span class="index-number">02</span><span>SeatSurge</span><span class="index-arrow" aria-hidden="true">↘</span></a>
-          <a href="#tsahaya"><span class="index-number">03</span><span>T-Sahaya</span><span class="index-arrow" aria-hidden="true">↘</span></a>
+          <a href="#biopredict" class="index-link" data-project="biopredict" data-preview="assets/biopredict-color.webp" data-label="BioPredict AI · 01 / 03"><span class="index-number">01</span><span>BioPredict AI</span><span class="index-arrow" aria-hidden="true">↘</span></a>
+          <a href="#seatsurge" class="index-link" data-project="seatsurge" data-preview="assets/seatsurge-color.webp" data-label="SeatSurge · 02 / 03"><span class="index-number">02</span><span>SeatSurge</span><span class="index-arrow" aria-hidden="true">↘</span></a>
+          <a href="#tsahaya" class="index-link" data-project="tsahaya" data-preview="assets/tsahaya-color.webp" data-label="T-Sahaya · 03 / 03"><span class="index-number">03</span><span>T-Sahaya</span><span class="index-arrow" aria-hidden="true">↘</span></a>
           <p class="index-note">AI / MACHINE LEARNING / WEB</p>
         </aside>
       </div>
@@ -70,10 +74,10 @@
         </div>
 
         <div class="project-list">
-          <article class="project-entry" id="biopredict">
-            <figure class="project-visual">
+          <article class="project-entry" id="biopredict" data-project="biopredict">
+            <figure class="project-visual" data-color-toggle role="button" tabindex="0" aria-pressed="false" aria-label="Toggle color preview for BioPredict AI screenshot">
               <img src="assets/biopredict-color.webp" alt="Screenshot of BioPredict's live home screen, showing the molecule viewer and virtual-screening tools." width="893" height="768" loading="lazy" decoding="async" />
-              <figcaption><span>LIVE APPLICATION</span><span>01 / 03</span></figcaption>
+              <figcaption><span class="caption-status"><span class="status-dot" aria-hidden="true"></span>LIVE APPLICATION</span><span class="caption-index">01 / 03</span></figcaption>
             </figure>
             <div class="project-copy">
               <p class="project-category"><span>AI / ML</span><span>•</span><span>Cheminformatics</span></p>
@@ -86,10 +90,10 @@
             </div>
           </article>
 
-          <article class="project-entry project-entry-reverse" id="seatsurge">
-            <figure class="project-visual">
+          <article class="project-entry project-entry-reverse" id="seatsurge" data-project="seatsurge">
+            <figure class="project-visual" data-color-toggle role="button" tabindex="0" aria-pressed="false" aria-label="Toggle color preview for SeatSurge screenshot">
               <img src="assets/seatsurge-color.webp" alt="Screenshot of SeatSurge's live event-ticketing page, with event details, ticket tiers, and part of the seat map." width="893" height="768" loading="lazy" decoding="async" />
-              <figcaption><span>LIVE APPLICATION</span><span>02 / 03</span></figcaption>
+              <figcaption><span class="caption-status"><span class="status-dot" aria-hidden="true"></span>LIVE APPLICATION</span><span class="caption-index">02 / 03</span></figcaption>
             </figure>
             <div class="project-copy">
               <p class="project-category"><span>Hackathon Project</span></p>
@@ -102,10 +106,10 @@
             </div>
           </article>
 
-          <article class="project-entry" id="tsahaya">
-            <figure class="project-visual">
+          <article class="project-entry" id="tsahaya" data-project="tsahaya">
+            <figure class="project-visual" data-color-toggle role="button" tabindex="0" aria-pressed="false" aria-label="Toggle color preview for T-Sahaya screenshot">
               <img src="assets/tsahaya-color.webp" alt="Screenshot of the T-Sahaya live Telangana schemes portal, showing its eligibility form and agent stream." width="893" height="768" loading="lazy" decoding="async" />
-              <figcaption><span>LIVE APPLICATION</span><span>03 / 03</span></figcaption>
+              <figcaption><span class="caption-status"><span class="status-dot" aria-hidden="true"></span>LIVE APPLICATION</span><span class="caption-index">03 / 03</span></figcaption>
             </figure>
             <div class="project-copy">
               <p class="project-category"><span>AI Powered</span></p>
@@ -138,7 +142,7 @@
           <dl class="about-facts">
             <div><dt>Education</dt><dd>BTech CSE</dd></div>
             <div><dt>Core Focus</dt><dd>AIML &amp; Web Development</dd></div>
-            <div><dt>Availability</dt><dd><span class="availability-mark" aria-hidden="true"></span>Open to Opportunities</dd></div>
+            <div class="availability-row" tabindex="0"><dt>Availability</dt><dd><span class="availability-mark" aria-hidden="true"></span>Open to Opportunities</dd></div>
           </dl>
         </div>
       </div>
